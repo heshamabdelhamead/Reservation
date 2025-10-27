@@ -9,26 +9,20 @@ import Foundation
 import UIKit
 extension ViewController {
     
-    
-    
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
 
         if range{
-            
             handleCellSelection(at: indexPath)
             // collectionView.reloadItems(at: [indexPath])
             collectionView.reloadItems(at: selectedIndices)
-           // calendarView.reloadData()
+           // calendarCollectionView.reloadData()
         }
-        
-    
-        
     }
     
     
     func collectionView(_ collectionView: UICollectionView, shouldSelectItemAt indexPath: IndexPath) -> Bool {
 
-        print(calendarView.indexPathsForSelectedItems)
+        print(calendarCollectionView.indexPathsForSelectedItems)
 
         deselectCellsBasedOnValues()
         selectedDates = []
@@ -36,20 +30,20 @@ extension ViewController {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd"
         
-        let cell = (collectionView.cellForItem(at: indexPath) as? dateCell)!
-        if cell.day.text == ""{
+        let cell = (collectionView.cellForItem(at: indexPath) as? CalendarCollectionViewCell)!
+        if cell.date.text == ""{
             return false
         }
         
         
         //
         // Handle cell selection
-        if let unwrapDate = stringToDate(cell.actaulDate.text!){
+        if let unwrapDate = stringToDate(YearDates[indexPath.section][indexPath.item]){
             date = unwrapDate
         }
         
         
-        // deselectDates(in: calendarView.selectedDates)
+        // deselectDates(in: calendarCollectionView.selectedDates)
         let currentCalendar = Calendar.currentWithTimeZone
     
         
@@ -58,7 +52,7 @@ extension ViewController {
         
         
         // Check if the selected date is the end date
-        //         let endDate = calendarView.selectedDates.sorted().last
+        //         let endDate = calendarCollectionView.selectedDates.sorted().last
         //                    if date == endDate {
         //                        return false
         //                    }
@@ -96,30 +90,24 @@ extension ViewController {
             selectedDates = weekendDates
             deselectedDates = selectedDates
             selectCellsBasedOnValues()
-            
-            
-            
         }
-        
-        
+    
         if isWeekday && weekDays   {
             let weekStartDate = currentCalendar.date(from: currentCalendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: date))!
             let weekEndDate = currentCalendar.date(byAdding: .day, value: 6, to: weekStartDate)!
             let weekdayDates = generateDates(from: weekStartDate, to: weekEndDate) { (date) -> Bool in
                 let weekday = currentCalendar.component(.weekday, from: date)
                 return weekday >= 1 && weekday <= 4
-                
             }
             
             selectedDates = weekdayDates
             deselectedDates = selectedDates
             selectCellsBasedOnValues()
-            
         }
         
         if oneDay {
             selectedDates = []
-            selectedDates.append( cell.actaulDate.text!)
+         //   selectedDates.append( cell.actaulDate.text!)
             selectCellsBasedOnValues()
             
             deselectedDates = selectedDates
@@ -127,8 +115,6 @@ extension ViewController {
         if range{
             return true
         }
-        
-        
         return false
         
     }
@@ -138,7 +124,7 @@ extension ViewController {
         if range{
             //   handleCellSelection(at: indexPath)
         }
-        guard let cell = collectionView.cellForItem(at: indexPath) as? dateCell else {
+        guard let cell = collectionView.cellForItem(at: indexPath) as? CalendarCollectionViewCell else {
             return
         }
         
@@ -153,9 +139,9 @@ extension ViewController {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd"
         
-        let cell = (collectionView.cellForItem(at: indexPath) as? dateCell)!
+        let cell = (collectionView.cellForItem(at: indexPath) as? CalendarCollectionViewCell)!
    
-        calendarView.reloadData()
+        calendarCollectionView.reloadData()
         return true
         
     }
@@ -194,15 +180,14 @@ extension ViewController {
     
     
     func selectCellsBasedOnValues() {
-        
-        for section in 0..<calendarView.numberOfSections {
-            for item in 0..<calendarView.numberOfItems(inSection: section) {
+        for section in 0..<calendarCollectionView.numberOfSections {
+            for item in 0..<calendarCollectionView.numberOfItems(inSection: section) {
                 let indexPath = IndexPath(item: item, section: section)
-                if let cell = calendarView.cellForItem(at: indexPath) as? dateCell {
+                if let cell = calendarCollectionView.cellForItem(at: indexPath) as? CalendarCollectionViewCell {
                     
-                    let cellValue = cell.actaulDate.text ?? ""
+                    let cellValue = YearDates[indexPath.section][indexPath.item]
                     if selectedDates.contains(cellValue) {
-                        calendarView.selectItem(at: indexPath, animated: false, scrollPosition: [])
+                        calendarCollectionView.selectItem(at: indexPath, animated: false, scrollPosition: [])
                        cell.backgroundColor = .blue
                         curentSelectedDates.append(indexPath)
                         
@@ -214,17 +199,14 @@ extension ViewController {
     }
     
     func deselectCellsBasedOnValues() {
-        for section in 0..<calendarView.numberOfSections {
-            for item in 0..<calendarView.numberOfItems(inSection: section) {
+        for section in 0..<calendarCollectionView.numberOfSections {
+            for item in 0..<calendarCollectionView.numberOfItems(inSection: section) {
                 let indexPath = IndexPath(item: item, section: section)
-                if let cell = calendarView.cellForItem(at: indexPath) as? dateCell {
-                    let cellValue = cell.actaulDate.text ?? ""
+                if let cell = calendarCollectionView.cellForItem(at: indexPath) as? CalendarCollectionViewCell {
+                    let cellValue = YearDates[indexPath.section][indexPath.item]
                     if deselectedDates.contains(cellValue) {
-                        calendarView.deselectItem(at: indexPath, animated: false)
+                        calendarCollectionView.deselectItem(at: indexPath, animated: false)
                         cell.backgroundColor = .white
-                        
-                        
-                        
                     }
                 }
             }
@@ -241,7 +223,7 @@ extension ViewController {
 
           var deselectedIndices = selectedIndices
             clearSelection()
-            calendarView.reloadItems(at: deselectedIndices)
+            calendarCollectionView.reloadItems(at: deselectedIndices)
             
         }
 
@@ -257,15 +239,15 @@ extension ViewController {
             selectedIndices += indexPaths(from: startIndexPath, to: endIndexPath)
 
 //            for index in selectedIndices{
-//                calendarView.selectItem(at: index, animated: false,scrollPosition: [])
-//                let cell = calendarView.cellForItem(at: indexPath) as? dateCell
+//                calendarCollectionView.selectItem(at: index, animated: false,scrollPosition: [])
+//                let cell = calendarCollectionView.cellForItem(at: indexPath) as? dateCell
 //                cell?.backgroundColor = .blue
 //            }
 //            print(selectedIndices)
 
-           calendarView.reloadItems(at: selectedIndices)
+           calendarCollectionView.reloadItems(at: selectedIndices)
         }
-       calendarView.reloadItems(at: selectedIndices)
+       calendarCollectionView.reloadItems(at: selectedIndices)
 
     }
 
@@ -288,7 +270,7 @@ extension ViewController {
 
         for section in startSection...endSection {
             let startRowInSection = (section == startSection) ? startRow : 0
-            let endRowInSection = (section == endSection) ? endRow : calendarView.numberOfItems(inSection: section) - 1
+            let endRowInSection = (section == endSection) ? endRow : calendarCollectionView.numberOfItems(inSection: section) - 1
 
         //    print("section: \(section), startRowInSection: \(startRowInSection), endRowInSection: \(endRowInSection)")
 
@@ -309,14 +291,10 @@ extension ViewController {
         } else {
             // Unselected state: Set the cell background color to white
             cell.backgroundColor = UIColor.white
-            
-
         }
-
-    
 }
-func configureCurentselectedCell(_ cell: UICollectionViewCell, at indexPath: IndexPath) {
-     
+    
+func configureCurentSelectedCell(_ cell: UICollectionViewCell, at indexPath: IndexPath) {
     if curentSelectedDates.contains(indexPath)  {
         // Selected state: Set the cell background color to blue
         cell.backgroundColor = UIColor.blue
@@ -338,3 +316,4 @@ extension Calendar {
         return calendar
     }
 }
+

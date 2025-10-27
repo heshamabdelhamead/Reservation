@@ -34,21 +34,30 @@ class ViewController: UIViewController,UICollectionViewDelegate,UICollectionView
 
     @IBOutlet weak var message: UILabel!
     @IBOutlet weak var resversionType : UISegmentedControl!
-    @IBOutlet weak var calendarView: UICollectionView!
+    @IBOutlet weak var calendarCollectionView: UICollectionView!
 
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
+        setupView()
+    }
+    
+    private func setupView(){
+        setupInitialCollectionView()
+        setupCollectionView()
         setAllYear()
+    }
+    private func setupInitialCollectionView(){
         monthsAndYears = monthAndYear(Date: selectedDateForHeader)
-        calendarView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-       // calendarView.allowsMultipleSelection = true
+        calendarCollectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+       // calendarCollectionView.allowsMultipleSelection = true
         resversionType.addTarget(self, action: #selector(segmentedControlValueChanged(_:)), for: .valueChanged)
         message.text = "you select oneDay system"
-        calendarView.allowsMultipleSelection = false
-          
-
-        
+        calendarCollectionView.allowsMultipleSelection = false
+    }
+    private func setupCollectionView(){
+        let nib = UINib(nibName: CalendarCollectionViewCell.identifier, bundle: nil)
+        calendarCollectionView.register(nib, forCellWithReuseIdentifier: CalendarCollectionViewCell.identifier)
     }
 }
 extension ViewController {
@@ -60,11 +69,9 @@ extension ViewController {
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as! dateCell
-        cell.actaulDate.isHidden = true
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: CalendarCollectionViewCell.identifier, for: indexPath) as! CalendarCollectionViewCell
         
-        cell.day.text = AllYear[indexPath.section][indexPath.item]
-        cell.actaulDate.text = YearDates[indexPath.section][indexPath.item]
+        cell.date.text = AllYear[indexPath.section][indexPath.item]
         cell.price.text = YearPrice[indexPath.section][indexPath.item]
         
         //MARK: - custimize cell appearence
@@ -79,28 +86,24 @@ extension ViewController {
         
         // Reset the background color for both selected and unselected states
         
-        if cell.day.text == "" {
+        if cell.date.text == "" {
             cell.layer.borderWidth = 0
         }
        cell.backgroundColor = cell.isSelected  ? UIColor.blue : UIColor.white // or any other color for unselected state
 
-         configureCurentselectedCell(cell, at: indexPath)
+         configureCurentSelectedCell(cell, at: indexPath)
         if  !cell.isSelected{
             cell.backgroundColor = .white
         }
 
 
         if range{
-            if cell.day.text != ""{
+            if cell.date.text != ""{
                 self.configureCell(cell, at: indexPath)
             }
 
         }
-        
-       
-        
-        
-        
+    
         return cell
     }
     
@@ -217,26 +220,27 @@ extension ViewController {
         let flowlayout = collectionViewLayout as! UICollectionViewFlowLayout
         let spaceBetweenCells = (flowlayout.minimumInteritemSpacing ) * (columns-1)
         let adjstWidth : CGFloat = collectionViewWidth - spaceBetweenCells
-        let width  = floor(adjstWidth / 7)
+      //  let width  = floor(adjstWidth / 7)
         let collectionViewHeight = collectionView.bounds.height
         let spacebetweenColumns = (flowlayout.minimumLineSpacing) * (columns-2)
         //  let adjstHeight : CGFloat = collectionViewHeight - spacebetweenColumns
         //let Height = floor(adjstWidth/12)
         
+        let availableWidth = collectionView.frame.width - 30
+        let width: CGFloat = availableWidth / 7
         
-        
-        return CGSize(width:width, height: width)
+        return CGSize(width:width, height:width)
         
     }
     func collectionView(_ collectionView: UICollectionView, didEndDisplaying cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
-        if let cell = cell as? dateCell {
+        if let cell = cell as? CalendarCollectionViewCell {
             // Hide the price label when the cell is no longer visible
             cell.price.isHidden = false
         }
     }
 
     func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
-        if let cell = cell as? dateCell {
+        if let cell = cell as? CalendarCollectionViewCell {
             // Make the price label visible when the cell is about to be displayed
             if isPriceLabelShownDict[indexPath] != true {
                 // Hide the price label initially
@@ -257,19 +261,19 @@ extension ViewController {
         
         if UIDevice.current.orientation.isLandscape {
             // Landscape mode, adjust the height of the cells
-            if let layout = calendarView.collectionViewLayout as? UICollectionViewFlowLayout {
-                //  layout.itemSize = CGSize(width: calendarView.frame.width, height: 10)
+            if let layout = calendarCollectionView.collectionViewLayout as? UICollectionViewFlowLayout {
+                //  layout.itemSize = CGSize(width: calendarCollectionView.frame.width, height: 10)
             }
         } else {
             // Portrait mode, set the cell height back to its original value
-            if let layout = calendarView.collectionViewLayout as? UICollectionViewFlowLayout {
-                //     layout.itemSize = CGSize(width: calendarView.frame.width, height: 10)
+            if let layout = calendarCollectionView.collectionViewLayout as? UICollectionViewFlowLayout {
+                //     layout.itemSize = CGSize(width: calendarCollectionView.frame.width, height: 10)
             }
         }
         
         coordinator.animate(alongsideTransition: { context in
             // Perform any animations or layout updates here
-            self.calendarView.collectionViewLayout.invalidateLayout()
+            self.calendarCollectionView.collectionViewLayout.invalidateLayout()
         }, completion: { context in
             // Handle any completion tasks
         })
@@ -287,10 +291,10 @@ extension ViewController {
         selectedDates = []
         deselectCellsBasedOnValues()
         // Deselect all previously selected dates
-//        for selectedDate in calendarView.selectedDates {
-//            calendarView.deselect(selectedDate)
+//        for selectedDate in calendarCollectionView.selectedDates {
+//            calendarCollectionView.deselect(selectedDate)
 //        }
-        calendarView.reloadData()
+        calendarCollectionView.reloadData()
         
         switch selectedIndex {
         case 0: // One Day
@@ -301,7 +305,7 @@ extension ViewController {
             range = false
             reservationType = "you select oneDay system"
             message.text = reservationType
-            calendarView.allowsMultipleSelection = false
+            calendarCollectionView.allowsMultipleSelection = false
         case 1: // Weekday (Sunday to Wednesday)
             weekEnds = false
             weekDays = true
@@ -310,7 +314,7 @@ extension ViewController {
             reservationType = "you select WeekDay system"
             message.text = reservationType
             
-            calendarView.allowsMultipleSelection = true
+            calendarCollectionView.allowsMultipleSelection = true
         case 2: // Weekend (Thursday to Saturday)
             // Allow selecting multiple dates for the weekend
             weekDays = false
@@ -320,13 +324,13 @@ extension ViewController {
 
             reservationType = "you select Weekend system"
             message.text = reservationType
-            calendarView.allowsMultipleSelection = true
+            calendarCollectionView.allowsMultipleSelection = true
         case 3:
             weekDays = false
             oneDay = false
             weekEnds = false
             range = true
-            calendarView.allowsMultipleSelection = true
+            calendarCollectionView.allowsMultipleSelection = true
 
             reservationType = "you select Range system"
 
