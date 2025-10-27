@@ -3,23 +3,15 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		6A00A3132EAFE49D0084532D /* CalendarCollectionViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 6A00A3122EAFE49D0084532D /* CalendarCollectionViewCell.xib */; };
-		6A00A3142EAFE49D0084532D /* CalendarCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A00A3112EAFE49D0084532D /* CalendarCollectionViewCell.swift */; };
-		6A00A3162EAFE63F0084532D /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A00A3152EAFE63F0084532D /* Model.swift */; };
-		6A385D862B04B6CF007F51C7 /* CollectionViewFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A385D852B04B6CF007F51C7 /* CollectionViewFunctions.swift */; };
 		6A3865382B03820B0019965A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A3865372B03820B0019965A /* AppDelegate.swift */; };
 		6A38653A2B03820B0019965A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A3865392B03820B0019965A /* SceneDelegate.swift */; };
-		6A38653C2B03820B0019965A /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A38653B2B03820B0019965A /* ViewController.swift */; };
-		6A38653F2B03820B0019965A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6A38653D2B03820B0019965A /* Main.storyboard */; };
 		6A3865412B03820C0019965A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6A3865402B03820C0019965A /* Assets.xcassets */; };
 		6A3865442B03820C0019965A /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6A3865422B03820C0019965A /* LaunchScreen.storyboard */; };
-		6A38656A2B0383E00019965A /* dateCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A3865692B0383E00019965A /* dateCell.swift */; };
 		6A38656C2B038D4C0019965A /* CalendarHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A38656B2B038D4C0019965A /* CalendarHelper.swift */; };
-		6A38656E2B038E840019965A /* HeaderCollectionReusableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A38656D2B038E840019965A /* HeaderCollectionReusableView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,24 +32,20 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		6A00A3112EAFE49D0084532D /* CalendarCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarCollectionViewCell.swift; sourceTree = "<group>"; };
-		6A00A3122EAFE49D0084532D /* CalendarCollectionViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CalendarCollectionViewCell.xib; sourceTree = "<group>"; };
-		6A00A3152EAFE63F0084532D /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
-		6A385D852B04B6CF007F51C7 /* CollectionViewFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionViewFunctions.swift; sourceTree = "<group>"; };
 		6A3865342B03820B0019965A /* Calendar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Calendar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6A3865372B03820B0019965A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		6A3865392B03820B0019965A /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		6A38653B2B03820B0019965A /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		6A38653E2B03820B0019965A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		6A3865402B03820C0019965A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6A3865432B03820C0019965A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		6A3865452B03820C0019965A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6A38654A2B03820C0019965A /* CalendarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CalendarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6A3865542B03820C0019965A /* CalendarUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CalendarUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		6A3865692B0383E00019965A /* dateCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = dateCell.swift; sourceTree = "<group>"; };
 		6A38656B2B038D4C0019965A /* CalendarHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarHelper.swift; sourceTree = "<group>"; };
-		6A38656D2B038E840019965A /* HeaderCollectionReusableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderCollectionReusableView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		6A00A3182EAFF56B0084532D /* Scenes */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Scenes; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		6A3865312B03820B0019965A /* Frameworks */ = {
@@ -84,6 +72,23 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6A00A3172EAFF5420084532D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6A3865392B03820B0019965A /* SceneDelegate.swift */,
+				6A3865372B03820B0019965A /* AppDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6A00A3202EAFF6130084532D /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				6A38656B2B038D4C0019965A /* CalendarHelper.swift */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
 		6A38652B2B03820B0019965A = {
 			isa = PBXGroup;
 			children = (
@@ -105,17 +110,9 @@
 		6A3865362B03820B0019965A /* Calendar */ = {
 			isa = PBXGroup;
 			children = (
-				6A3865372B03820B0019965A /* AppDelegate.swift */,
-				6A3865392B03820B0019965A /* SceneDelegate.swift */,
-				6A38653B2B03820B0019965A /* ViewController.swift */,
-				6A385D852B04B6CF007F51C7 /* CollectionViewFunctions.swift */,
-				6A3865692B0383E00019965A /* dateCell.swift */,
-				6A38656B2B038D4C0019965A /* CalendarHelper.swift */,
-				6A38656D2B038E840019965A /* HeaderCollectionReusableView.swift */,
-				6A00A3112EAFE49D0084532D /* CalendarCollectionViewCell.swift */,
-				6A00A3152EAFE63F0084532D /* Model.swift */,
-				6A00A3122EAFE49D0084532D /* CalendarCollectionViewCell.xib */,
-				6A38653D2B03820B0019965A /* Main.storyboard */,
+				6A00A3172EAFF5420084532D /* App */,
+				6A00A3202EAFF6130084532D /* Helpers */,
+				6A00A3182EAFF56B0084532D /* Scenes */,
 				6A3865402B03820C0019965A /* Assets.xcassets */,
 				6A3865422B03820C0019965A /* LaunchScreen.storyboard */,
 				6A3865452B03820C0019965A /* Info.plist */,
@@ -137,6 +134,9 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6A00A3182EAFF56B0084532D /* Scenes */,
 			);
 			name = Calendar;
 			productName = Calendar;
@@ -227,10 +227,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6A00A3132EAFE49D0084532D /* CalendarCollectionViewCell.xib in Resources */,
 				6A3865442B03820C0019965A /* LaunchScreen.storyboard in Resources */,
 				6A3865412B03820C0019965A /* Assets.xcassets in Resources */,
-				6A38653F2B03820B0019965A /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -255,15 +253,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6A00A3162EAFE63F0084532D /* Model.swift in Sources */,
-				6A00A3142EAFE49D0084532D /* CalendarCollectionViewCell.swift in Sources */,
 				6A38656C2B038D4C0019965A /* CalendarHelper.swift in Sources */,
-				6A38653C2B03820B0019965A /* ViewController.swift in Sources */,
 				6A3865382B03820B0019965A /* AppDelegate.swift in Sources */,
 				6A38653A2B03820B0019965A /* SceneDelegate.swift in Sources */,
-				6A385D862B04B6CF007F51C7 /* CollectionViewFunctions.swift in Sources */,
-				6A38656E2B038E840019965A /* HeaderCollectionReusableView.swift in Sources */,
-				6A38656A2B0383E00019965A /* dateCell.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -297,14 +289,6 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		6A38653D2B03820B0019965A /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				6A38653E2B03820B0019965A /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
 		6A3865422B03820C0019965A /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
