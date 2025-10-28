@@ -205,7 +205,7 @@
                     <connections>
                         <outlet property="calendarCollectionView" destination="RQs-0T-Rb0" id="rgN-y0-Sdp"/>
                         <outlet property="message" destination="QfD-eJ-a2p" id="xbw-Jg-lLf"/>
-                        <outlet property="resversionType" destination="ilC-Fw-mBb" id="jmY-Vd-8po"/>
+                        <outlet property="segmentControlReservation" destination="ilC-Fw-mBb" id="jmY-Vd-8po"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

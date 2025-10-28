@@ -8,6 +8,7 @@
 import UIKit
 
 class ViewController: UIViewController,UICollectionViewDelegate,UICollectionViewDataSource,UICollectionViewDelegateFlowLayout {
+    
     var selectedDate = Date()
     var date = Date()
     var selectedDateForHeader = Date()
@@ -17,15 +18,11 @@ class ViewController: UIViewController,UICollectionViewDelegate,UICollectionView
     var AllYear : [[String]] = []
     var YearDates : [[String]] = []
     var monthsAndYears : [String] = []
-    var selecArr : [String] = []
     var selectedDates :[String] = []
     var deselectedDates :[String] = []
     var isPriceLabelShownDict: [IndexPath: Bool] = [:]
-    var weekEnds = false
-    var weekDays = false
-    var  oneDay = true
-    var range = false
-    var reservationType : String = ""
+    var reservationType : ReservationType = .day
+    var curentSelectedReservation : String = ""
     var monthPrice : [String] = []
     var YearPrice : [[String]] = []
     var selectedIndices: [IndexPath] = []
@@ -33,7 +30,7 @@ class ViewController: UIViewController,UICollectionViewDelegate,UICollectionView
 
 
     @IBOutlet weak var message: UILabel!
-    @IBOutlet weak var resversionType : UISegmentedControl!
+    @IBOutlet weak var segmentControlReservation : UISegmentedControl!
     @IBOutlet weak var calendarCollectionView: UICollectionView!
 
     override func viewDidLoad() {
@@ -48,12 +45,14 @@ class ViewController: UIViewController,UICollectionViewDelegate,UICollectionView
         setAllYear()
     }
     private func setupInitialCollectionView(){
+        calendarCollectionView.allowsMultipleSelection = false 
         monthsAndYears = monthAndYear(Date: selectedDateForHeader)
         calendarCollectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
        // calendarCollectionView.allowsMultipleSelection = true
-        resversionType.addTarget(self, action: #selector(segmentedControlValueChanged(_:)), for: .valueChanged)
+        segmentControlReservation.addTarget(self, action: #selector(segmentedControlValueChanged(_:)), for: .valueChanged)
         message.text = "you select oneDay system"
-        calendarCollectionView.allowsMultipleSelection = false
+        curentSelectedReservation = reservationType.rawValue
+       
     }
     private func setupCollectionView(){
         let nib = UINib(nibName: CalendarCollectionViewCell.identifier, bundle: nil)
@@ -95,21 +94,13 @@ extension ViewController {
         if  !cell.isSelected{
             cell.backgroundColor = .white
         }
-
-
-        if range{
+        if  reservationType == .range  {
             if cell.date.text != ""{
                 self.configureCell(cell, at: indexPath)
             }
-
         }
-    
         return cell
     }
-    
-    
-    
-    
     
     func numberOfSections(in collectionView: UICollectionView) -> Int {
         return 12
@@ -281,62 +272,37 @@ extension ViewController {
     
     
     //MARK: - segment controll
-    
-    
-    
-
     @objc func segmentedControlValueChanged(_ sender: UISegmentedControl) {
         let selectedIndex = sender.selectedSegmentIndex
         selectedIndices = []
         selectedDates = []
-        deselectCellsBasedOnValues()
-        // Deselect all previously selected dates
-//        for selectedDate in calendarCollectionView.selectedDates {
-//            calendarCollectionView.deselect(selectedDate)
-//        }
+     //   deselectCellsBasedOnValues()
         calendarCollectionView.reloadData()
         
         switch selectedIndex {
         case 0: // One Day
             // Allow selecting only one date
-            oneDay = true
-            weekEnds = false
-            weekDays = false
-            range = false
-            reservationType = "you select oneDay system"
-            message.text = reservationType
+           reservationType = .day
+            curentSelectedReservation = "you select oneDay system"
             calendarCollectionView.allowsMultipleSelection = false
         case 1: // Weekday (Sunday to Wednesday)
-            weekEnds = false
-            weekDays = true
-            oneDay = false
-            range = false
-            reservationType = "you select WeekDay system"
-            message.text = reservationType
-            
+            reservationType = .weekDay
+            curentSelectedReservation = "you select WeekDay system"
             calendarCollectionView.allowsMultipleSelection = true
         case 2: // Weekend (Thursday to Saturday)
             // Allow selecting multiple dates for the weekend
-            weekDays = false
-            weekEnds = true
-            oneDay = false
-            range = false
-
-            reservationType = "you select Weekend system"
-            message.text = reservationType
+            reservationType = .weekEnd
+            curentSelectedReservation = "you select Weekend system"
+            message.text = curentSelectedReservation
             calendarCollectionView.allowsMultipleSelection = true
         case 3:
-            weekDays = false
-            oneDay = false
-            weekEnds = false
-            range = true
+            reservationType = .range
             calendarCollectionView.allowsMultipleSelection = true
-
-            reservationType = "you select Range system"
-
+            curentSelectedReservation = "you select Range system"
         default:
-            break
+            print("there no value selected ")
         }
+        message.text = curentSelectedReservation
     }
     
     

@@ -11,7 +11,7 @@ extension ViewController {
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
 
-        if range{
+        if reservationType == .range{
             handleCellSelection(at: indexPath)
             // collectionView.reloadItems(at: [indexPath])
             collectionView.reloadItems(at: selectedIndices)
@@ -21,14 +21,12 @@ extension ViewController {
     
     
     func collectionView(_ collectionView: UICollectionView, shouldSelectItemAt indexPath: IndexPath) -> Bool {
-
-        print(calendarCollectionView.indexPathsForSelectedItems)
-
         deselectCellsBasedOnValues()
         selectedDates = []
         curentSelectedDates = []
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd"
+        
         
         let cell = (collectionView.cellForItem(at: indexPath) as? CalendarCollectionViewCell)!
         if cell.date.text == ""{
@@ -45,7 +43,7 @@ extension ViewController {
         
         // deselectDates(in: calendarCollectionView.selectedDates)
         let currentCalendar = Calendar.currentWithTimeZone
-    
+        
         
         
         
@@ -62,7 +60,7 @@ extension ViewController {
         let isSat = (weekday == 7)
         let isWeekday = (weekday == 1 || weekday == 2 || weekday == 3 || weekday == 4)
         
-        if isWeekend  && weekEnds {
+        if isWeekend  && reservationType == .weekEnd {
             // Select all weekend days in the same week
             let weekStartDate = currentCalendar.date(from: currentCalendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: date))!
             let weekEndDate = currentCalendar.date(byAdding: .day, value: 6, to: weekStartDate)!
@@ -77,12 +75,9 @@ extension ViewController {
             selectedDates = weekendDates
             deselectedDates = selectedDates
             selectCellsBasedOnValues()
-            
-            
-            
         }
         
-        if isSat && weekEnds {
+         if isSat && reservationType == .weekEnd {
             
             let Fri = currentCalendar.date(byAdding: .day, value: -1, to: date)!
             let Thur = currentCalendar.date(byAdding: .day,value: -2, to: date)!
@@ -92,7 +87,7 @@ extension ViewController {
             selectCellsBasedOnValues()
         }
     
-        if isWeekday && weekDays   {
+        if isWeekday && reservationType == .weekDay   {
             let weekStartDate = currentCalendar.date(from: currentCalendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: date))!
             let weekEndDate = currentCalendar.date(byAdding: .day, value: 6, to: weekStartDate)!
             let weekdayDates = generateDates(from: weekStartDate, to: weekEndDate) { (date) -> Bool in
@@ -105,14 +100,15 @@ extension ViewController {
             selectCellsBasedOnValues()
         }
         
-        if oneDay {
+        if reservationType == .day {
             selectedDates = []
          //   selectedDates.append( cell.actaulDate.text!)
             selectCellsBasedOnValues()
-            
-            deselectedDates = selectedDates
+        
+           // deselectedDates = selectedDates
+            return true
         }
-        if range{
+        if reservationType == .range{
             return true
         }
         return false
@@ -121,7 +117,7 @@ extension ViewController {
     
     func collectionView(_ collectionView: UICollectionView, didDeselectItemAt indexPath: IndexPath) {
         deselectCellsBasedOnValues()
-        if range{
+        if reservationType == .range {
             //   handleCellSelection(at: indexPath)
         }
         guard let cell = collectionView.cellForItem(at: indexPath) as? CalendarCollectionViewCell else {
@@ -173,12 +169,6 @@ extension ViewController {
         return dateStrings
     }
     
-    
-    
-    
-    
-    
-    
     func selectCellsBasedOnValues() {
         for section in 0..<calendarCollectionView.numberOfSections {
             for item in 0..<calendarCollectionView.numberOfItems(inSection: section) {
@@ -190,8 +180,6 @@ extension ViewController {
                         calendarCollectionView.selectItem(at: indexPath, animated: false, scrollPosition: [])
                        cell.backgroundColor = .blue
                         curentSelectedDates.append(indexPath)
-                        
-                        
                     }
                 }
             }
@@ -285,7 +273,7 @@ extension ViewController {
     // Function to configure cell appearance based on selection state
     func configureCell(_ cell: UICollectionViewCell, at indexPath: IndexPath) {
          
-        if selectedIndices.contains(indexPath) && range{
+        if selectedIndices.contains(indexPath) && reservationType == .range {
             // Selected state: Set the cell background color to blue
             cell.backgroundColor = UIColor.blue
         } else {
